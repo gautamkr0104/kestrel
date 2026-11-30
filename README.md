@@ -15,7 +15,7 @@
 ## Quick Start
 
 ```bash
-git clone <your-repo-url> kestrel
+git clone https://github.com/gautamkr0104/kestrel kestrel
 cd kestrel
 cp .env.example .env
 docker compose up --build
