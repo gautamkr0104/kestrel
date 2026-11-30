@@ -1,0 +1,35 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "title": "Kestrel Distributed Workflow Platform",
+  "uid": "kestrel-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Active Workers",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "kestrel_active_workers", "refId": "A" }]
+    },
+    {
+      "type": "stat",
+      "title": "Total Queue Depth",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "sum(kestrel_queue_depth)", "refId": "A" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Jobs Processed Rate (per sec)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "targets": [{ "expr": "sum(rate(kestrel_jobs_processed_total[1m])) by (status)", "refId": "A" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "API Request Latency p95 (s)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(kestrel_http_request_duration_seconds_bucket[5m])) by (le))", "refId": "A" }]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+-- Rollback Migration 001
+DROP TABLE IF EXISTS audit_logs;
+DROP TABLE IF EXISTS job_events;
+DROP TABLE IF EXISTS execution_attempts;
+DROP TABLE IF EXISTS schedules;
+DROP TABLE IF EXISTS jobs;
+DROP TABLE IF EXISTS workflow_steps;
+DROP TABLE IF EXISTS workflows;
+DROP TABLE IF EXISTS workers;
+DROP TABLE IF EXISTS queues;
+DROP TABLE IF EXISTS api_keys;
+DROP TABLE IF EXISTS users;

@@ -1,0 +1,20 @@
+FROM golang:1.24-alpine AS builder
+WORKDIR /app
+
+COPY backend/go.mod backend/go.sum ./
+RUN go mod download
+
+COPY backend/ .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /bin/kestrel-api ./cmd/api && \
+    CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /bin/kestrel-worker ./cmd/worker && \
+    CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /bin/kestrel-scheduler ./cmd/scheduler
+
+FROM alpine:3.21
+RUN apk add --no-cache ca-certificates tzdata
+WORKDIR /app
+COPY --from=builder /bin/kestrel-api /usr/local/bin/kestrel-api
+COPY --from=builder /bin/kestrel-worker /usr/local/bin/kestrel-worker
+COPY --from=builder /bin/kestrel-scheduler /usr/local/bin/kestrel-scheduler
+
+EXPOSE 8080
+CMD ["kestrel-api"]
