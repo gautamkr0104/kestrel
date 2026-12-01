@@ -1,5 +1,7 @@
 # Kestrel — Distributed Workflow Orchestration Platform
 
+[![Kestrel CI](https://github.com/gautamkr0104/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/gautamkr0104/kestrel/actions/workflows/ci.yml)
+
 **Kestrel** is a production-style distributed background job and DAG workflow orchestration platform built with **Go**, **PostgreSQL**, **Redis**, **Next.js**, **Prometheus**, and **Grafana**.
 
 ## Key Features
