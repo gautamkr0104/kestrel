@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a reproducible bug in Kestrel backend or frontend
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clear description of the unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Start docker compose stack
+        2. Submit job or workflow
+        3. Observe error
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Affected Component
+      placeholder: backend/api, backend/worker, backend/scheduler, frontend
